@@ -5,511 +5,85 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Collector</title>
 <style>
-  :root {
-    --bg: #f4f5f7;
-    --surface: #ffffff;
-    --ink: #172b4d;
-    --muted: #5e6c84;
-    --border: #dfe1e6;
-    --brand: #0052cc;
-    --brand-hover: #0747a6;
-    --ok: #00875a;
-    --soon: #ff8b00;
-    --late: #de350b;
-    --sidebar: #0747a6;
-    --sidebar-text: #deebff;
-    --radius: 6px;
-    --shadow: 0 1px 1px rgba(9,30,66,.13), 0 0 1px rgba(9,30,66,.13);
-    color-scheme: light;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    min-height: 100vh;
-  }
-
-  [hidden] { display: none !important; }
-
-  /* ═══════════ LOGIN ═══════════ */
-  #login-view {
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    background: #fff;
-    padding: 24px;
-  }
-
-  .login-card {
-    width: 100%;
-    max-width: 420px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    box-shadow: 0 8px 28px rgba(9,30,66,.12);
-    padding: 40px 36px;
-  }
-
-  .field {
-    display: grid;
-    gap: 6px;
-    margin-bottom: 16px;
-  }
-
-  .field label {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--muted);
-  }
-
-  input, select, textarea {
-    font: inherit;
-    padding: 10px 12px;
-    border: 2px solid var(--border);
-    border-radius: var(--radius);
-    background: #fafbfc;
-    color: var(--ink);
-    transition: border-color .15s, background .15s;
-    width: 100%;
-  }
-
-  input:focus, select:focus {
-    outline: none;
-    border-color: var(--brand);
-    background: #fff;
-  }
-
-  .btn {
-    font: inherit;
-    font-weight: 600;
-    padding: 10px 16px;
-    border-radius: var(--radius);
-    border: none;
-    cursor: pointer;
-    transition: background .15s, box-shadow .15s;
-  }
-
-  .btn-primary {
-    background: var(--brand);
-    color: #fff;
-    width: 100%;
-    padding: 12px;
-  }
-
-  .btn-primary:hover { background: var(--brand-hover); }
-
-  .btn-ghost {
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid var(--border);
-  }
-
-  .btn-ghost:hover { background: #f4f5f7; }
-
-  .btn-sm {
-    padding: 6px 12px;
-    font-size: 0.82rem;
-  }
-
-  #msg {
-    color: var(--late);
-    font-size: 0.875rem;
-    min-height: 1.3em;
-    margin-bottom: 12px;
-  }
-
-  /* ═══════════ APP SHELL ═══════════ */
-  #app-view {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    min-height: 100vh;
-  }
-
-  .sidebar {
-    background: var(--sidebar);
-    color: var(--sidebar-text);
-    display: flex;
-    flex-direction: column;
-    padding: 18px 14px;
-  }
-
-  .sidebar .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 6px 10px 22px;
-    font-weight: 650;
-    font-size: 1.1rem;
-  }
-
-  .sidebar .brand .mark {
-    width: 32px;
-    height: 32px;
-    background: #fff;
-    color: var(--sidebar);
-    border-radius: 7px;
-    display: grid;
-    place-items: center;
-    font-weight: 700;
-    font-size: 15px;
-  }
-
-  .nav {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    flex: 1;
-  }
-
-  .nav-section {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    opacity: 0.7;
-    padding: 14px 12px 6px;
-  }
-
-  .nav a, .nav button.filter-btn {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 11px 14px;
-    border-radius: var(--radius);
-    color: var(--sidebar-text);
-    text-decoration: none;
-    background: transparent;
-    border: none;
-    font: inherit;
-    cursor: pointer;
-    text-align: left;
-    opacity: 0.92;
-    width: 100%;
-  }
-
-  .nav a:hover, .nav button.filter-btn:hover,
-  .nav a.active, .nav button.filter-btn.active {
-    background: rgba(255,255,255,.14);
-    opacity: 1;
-  }
-
-  .nav .badge {
-    margin-left: auto;
-    background: rgba(255,255,255,.18);
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 10px;
-  }
-
-  .sidebar-footer {
-    padding: 14px 8px 4px;
-    border-top: 1px solid rgba(255,255,255,.15);
-    margin-top: 14px;
-    display: grid;
-    gap: 10px;
-  }
-
-  .lang-switch {
-    display: flex;
-    gap: 6px;
-  }
-
-  .lang-switch button {
-    flex: 1;
-    padding: 7px;
-    border-radius: 5px;
-    border: 1px solid rgba(255,255,255,.25);
-    background: transparent;
-    color: #deebff;
-    font: inherit;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .lang-switch button.active {
-    background: rgba(255,255,255,.2);
-    border-color: transparent;
-  }
-
-  .main {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  .topbar {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 14px 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .topbar h2 {
-    font-size: 1.2rem;
-    font-weight: 650;
-  }
-
-  .topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .threshold-hint {
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-
-  .content {
-    flex: 1;
-    padding: 20px 28px 40px;
-    overflow: auto;
-  }
-
-  .list-view {
-    display: grid;
-    gap: 12px;
-    max-width: 1100px;
-  }
-
-  .list-view.empty-state {
-    color: var(--muted);
-    text-align: center;
-    padding: 48px 20px;
-    font-size: 0.95rem;
-  }
-
-  .card {
-    background: var(--surface);
-    border-radius: 8px;
-    box-shadow: var(--shadow);
-    padding: 16px 20px;
-    border-left: 5px solid var(--c, var(--border));
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 12px 24px;
-    align-items: center;
-    transition: box-shadow .15s;
-  }
-
-  .card:hover {
-    box-shadow: 0 4px 12px -2px rgba(9,30,66,.14), 0 0 1px rgba(9,30,66,.2);
-  }
-
-  .card-main {
-    min-width: 0;
-  }
-
-  .card-title {
-    font-weight: 650;
-    font-size: 1rem;
-    margin-bottom: 4px;
-    word-break: break-word;
-  }
-
-  .card-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 12px;
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-
-  .card-right {
-    text-align: right;
-    min-width: 140px;
-  }
-
-  .card-time {
-    font-variant-numeric: tabular-nums;
-    font-weight: 650;
-    font-size: 0.95rem;
-    color: var(--c);
-    margin-bottom: 6px;
-  }
-
-  .progress {
-    height: 5px;
-    background: #dfe1e6;
-    border-radius: 3px;
-    overflow: hidden;
-    margin: 8px 0 0;
-    max-width: 280px;
-  }
-
-  .progress > div {
-    height: 100%;
-    background: var(--c);
-    border-radius: 3px;
-    transition: width .4s ease;
-  }
-
-  .card-actions {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-    margin-top: 8px;
-  }
-
-  .card-actions button {
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 5px 12px;
-    font-size: 0.78rem;
-    color: var(--muted);
-    cursor: pointer;
-  }
-
-  .card-actions button:hover {
-    background: #f4f5f7;
-    color: var(--ink);
-  }
-
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(9,30,66,.4);
-    display: grid;
-    place-items: center;
-    z-index: 100;
-    padding: 20px;
-  }
-
-  .modal {
-    background: var(--surface);
-    border-radius: 10px;
-    width: 100%;
-    max-width: 480px;
-    box-shadow: 0 8px 32px rgba(9,30,66,.25);
-    padding: 28px;
-  }
-
-  .modal h3 {
-    font-size: 1.15rem;
-    margin-bottom: 18px;
-  }
-
-  .modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 22px;
-  }
-
-  @media (max-width: 800px) {
-    #app-view { grid-template-columns: 1fr; }
-    .sidebar { display: none; }
-    .card { grid-template-columns: 1fr; }
-    .card-right { text-align: left; }
-  }
+:root{--bg:#f4f5f7;--ink:#172b4d;--muted:#5e6c84;--border:#dfe1e6;--brand:#0052cc;--ok:#00875a;--soon:#ff8b00;--late:#de350b;--side:#0747a6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+[hidden]{display:none!important}
+#msg{color:#fff;background:var(--late);padding:10px 16px;text-align:center}
+#msg:empty{display:none}
+#login-view{min-height:100vh;display:grid;place-items:center;background:#fff;padding:24px}
+.login-card,.modal{background:#fff;border-radius:10px;width:100%;max-width:440px;padding:32px;box-shadow:0 8px 28px rgba(9,30,66,.2)}
+.field{display:grid;gap:6px;margin-bottom:16px;font-weight:600;color:var(--muted)}
+input{font:inherit;width:100%;padding:10px 12px;border:2px solid var(--border);border-radius:6px;color:var(--ink);background:#fafbfc}
+input:focus{outline:none;border-color:var(--brand)}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);padding:6px 12px}
+.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;padding:10px 16px}
+.wide{width:100%}
+#app-view{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{background:var(--side);color:#deebff;display:flex;flex-direction:column;gap:6px;padding:18px 14px}
+.sidebar button{color:#deebff;border-color:transparent;text-align:left}
+.brand{font-weight:700;font-size:1.1rem;padding:6px 12px 18px}
+.filter-btn{display:flex;justify-content:space-between;padding:10px 14px}
+.sidebar .active,.sidebar button:hover{background:rgba(255,255,255,.18)}
+.footer{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+small{color:var(--muted)}
+#list{padding:20px 24px;display:grid;gap:12px;max-width:1100px}
+.card{background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(9,30,66,.25);border-left:5px solid var(--c);padding:16px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.info{flex:1;min-width:200px;overflow-wrap:anywhere}
+.progress{height:5px;max-width:280px;background:var(--border);border-radius:3px;margin-top:8px}
+.progress div{height:100%;background:var(--c);border-radius:3px}
+.time{color:var(--c);font-weight:650;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(9,30,66,.4);display:grid;place-items:center;padding:20px}
+.modal h3{margin-bottom:18px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px}
+@media(max-width:800px){#app-view{grid-template-columns:1fr;align-content:start}.brand{padding-bottom:6px}}
 </style>
 </head>
 <body>
+<p id="msg" role="alert"></p>
 
-<!-- ═══════════ LOGIN ═══════════ -->
 <div id="login-view">
   <div class="login-card">
-    <p id="msg" role="alert"></p>
     <form id="login">
-      <div class="field">
-        <label for="email" data-i18n="email">Email</label>
-        <input id="email" type="email" required autocomplete="username" placeholder="you@company.com">
-      </div>
-      <div class="field">
-        <label for="password" data-i18n="password">Password</label>
-        <input id="password" type="password" required autocomplete="current-password">
-      </div>
-      <button type="submit" class="btn btn-primary" data-i18n="signIn">Sign in</button>
+      <label class="field"><span data-i18n="email">Email</span><input id="email" type="email" required autocomplete="username"></label>
+      <label class="field"><span data-i18n="password">Password</span><input id="password" type="password" required autocomplete="current-password"></label>
+      <button class="primary wide" data-i18n="signIn">Sign in</button>
     </form>
   </div>
 </div>
 
-<!-- ═══════════ APP ═══════════ -->
 <div id="app-view" hidden>
   <aside class="sidebar">
-    <div class="brand">
-      <div class="mark">C</div>
-      <span data-i18n="appNameShort">Collection</span>
-    </div>
-
-    <nav class="nav">
-      <div class="nav-section" data-i18n="filters">Filters</div>
-      <button type="button" class="filter-btn active" data-filter="all">
-        <span data-i18n="all">All items</span>
-        <span class="badge" id="count-all">0</span>
-      </button>
-      <button type="button" class="filter-btn" data-filter="active">
-        <span data-i18n="active">Active</span>
-        <span class="badge" id="count-active">0</span>
-      </button>
-      <button type="button" class="filter-btn" data-filter="soon">
-        <span data-i18n="endingSoon">Ending soon</span>
-        <span class="badge" id="count-soon">0</span>
-      </button>
-      <button type="button" class="filter-btn" data-filter="expired">
-        <span data-i18n="expired">Expired</span>
-        <span class="badge" id="count-expired">0</span>
-      </button>
-
-      <div class="nav-section" data-i18n="actions">Actions</div>
-    </nav>
-
-    <div class="sidebar-footer">
-      <div class="lang-switch">
-        <button type="button" data-lang="en" class="active">EN</button>
-        <button type="button" data-lang="de">DE</button>
-      </div>
-      <button type="button" id="logout" class="btn btn-ghost" style="width:100%;color:#deebff;border-color:rgba(255,255,255,.25)" data-i18n="signOut">
-        Sign out
-      </button>
+    <div class="brand">Collection</div>
+    <button class="filter-btn active" data-filter="all"><span data-i18n="all">All items</span><span id="count-all">0</span></button>
+    <button class="filter-btn" data-filter="active"><span data-i18n="active">Active</span><span id="count-active">0</span></button>
+    <button class="filter-btn" data-filter="soon"><span data-i18n="soon">Ending soon</span><span id="count-soon">0</span></button>
+    <button class="filter-btn" data-filter="expired"><span data-i18n="expired">Expired</span><span id="count-expired">0</span></button>
+    <div class="footer">
+      <button data-lang="en">EN</button><button data-lang="de">DE</button>
+      <button id="logout" data-i18n="signOut">Sign out</button>
     </div>
   </aside>
-
-  <div class="main">
+  <div>
     <header class="topbar">
-      <div>
-        <h2 id="view-title" data-i18n="allItems">All items</h2>
-        <p class="threshold-hint" id="threshold-hint"></p>
-      </div>
-      <div class="topbar-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="open-create-top" data-i18n="create">＋ Create</button>
-      </div>
+      <div><h2 id="view-title">All items</h2><small id="hint"></small></div>
+      <button class="primary" id="open-create" data-i18n="create">＋ Create</button>
     </header>
-
-    <div class="content">
-      <div id="list" class="list-view"></div>
-    </div>
+    <div id="list"></div>
   </div>
 </div>
 
-<!-- Create / Edit modal -->
 <div id="modal" class="modal-backdrop" hidden>
   <div class="modal">
-    <h3 id="modal-title" data-i18n="createItem">Create item</h3>
+    <h3 id="modal-title"></h3>
     <form id="item-form">
-      <div class="field">
-        <label for="product" data-i18n="product">Product</label>
-        <input id="product" required maxlength="120" placeholder="e.g. Vintage camera">
-      </div>
-      <div class="field">
-        <label for="collected" data-i18n="collectedOn">Collected on</label>
-        <input id="collected" type="datetime-local" required>
-      </div>
-      <div class="field">
-        <label for="hours" data-i18n="timerHours">Timer (hours)</label>
-        <input id="hours" type="number" min="1" step="any" value="48" required>
-      </div>
+      <label class="field"><span data-i18n="product">Product</span><input id="product" required maxlength="120"></label>
+      <label class="field"><span data-i18n="collected">Collected on</span><input id="collected" type="datetime-local" required></label>
+      <label class="field"><span data-i18n="hours">Timer (hours)</span><input id="hours" type="number" min="1" step="any" required></label>
       <div class="modal-actions">
-        <button type="button" class="btn btn-ghost" id="modal-cancel" data-i18n="cancel">Cancel</button>
-        <button type="submit" class="btn btn-primary" data-i18n="save">Save</button>
+        <button type="button" id="cancel" data-i18n="cancel">Cancel</button>
+        <button class="primary" data-i18n="save">Save</button>
       </div>
     </form>
   </div>
@@ -517,343 +91,133 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-
 const SUPABASE_URL = "https://fvvtoestgfciadruoelg.supabase.co";
 const SUPABASE_KEY = "sb_publishable_rs_GsWSKjEUAEMnuXcqEvw_cgYUGtBs";
-
-// Ending soon = when this many hours (or less) remain
-const ENDING_SOON_HOURS = 12;
+// Ending soon = this many hours (or less) remain
+const SOON = 12;
 
 const $ = id => document.getElementById(id);
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let items = [];
-let editingId = null;
-let currentFilter = "all";
-let lang = localStorage.getItem("ct-lang") || "en";
+let items = [], editingId = null, filter = "all", lang = "en";
+try { if (localStorage.getItem("ct-lang") === "de") lang = "de"; } catch {}
 
-// ── i18n ──────────────────────────────────────────────
-const i18n = {
-  en: {
-    appName: "Collection Timer",
-    appNameShort: "Collection",
-    email: "Email",
-    password: "Password",
-    signIn: "Sign in",
-    signOut: "Sign out",
-    filters: "Filters",
-    actions: "Actions",
-    all: "All items",
-    allItems: "All items",
-    active: "Active",
-    endingSoon: "Ending soon",
-    expired: "Expired",
-    createItem: "＋ Create item",
-    create: "＋ Create",
-    product: "Product",
-    collectedOn: "Collected on",
-    timerHours: "Timer (hours)",
-    cancel: "Cancel",
-    save: "Save",
-    editHours: "Edit hours",
-    delete: "Delete",
-    noItems: "No items in this view",
-    overBy: "Over by",
-    left: "left",
-    hoursTimer: "h timer",
-    thresholdHint: `Ending soon = ${ENDING_SOON_HOURS} hours or less remaining`,
-    confirmDelete: "Delete",
-  },
-  de: {
-    appName: "Collection Timer",
-    appNameShort: "Collection",
-    email: "E-Mail",
-    password: "Passwort",
-    signIn: "Anmelden",
-    signOut: "Abmelden",
-    filters: "Filter",
-    actions: "Aktionen",
-    all: "Alle Einträge",
-    allItems: "Alle Einträge",
-    active: "Aktiv",
-    endingSoon: "Läuft bald ab",
-    expired: "Abgelaufen",
-    createItem: "＋ Eintrag erstellen",
-    create: "＋ Erstellen",
-    product: "Produkt",
-    collectedOn: "Gesammelt am",
-    timerHours: "Timer (Stunden)",
-    cancel: "Abbrechen",
-    save: "Speichern",
-    editHours: "Stunden ändern",
-    delete: "Löschen",
-    noItems: "Keine Einträge in dieser Ansicht",
-    overBy: "Überfällig seit",
-    left: "übrig",
-    hoursTimer: "Std. Timer",
-    thresholdHint: `Läuft bald ab = ${ENDING_SOON_HOURS} Stunden oder weniger verbleibend`,
-    confirmDelete: "Löschen",
-  }
+const words = {
+  en: { email:"Email", password:"Password", signIn:"Sign in", signOut:"Sign out", all:"All items", active:"Active", soon:"Ending soon", expired:"Expired", create:"＋ Create", createItem:"Create item", product:"Product", collected:"Collected on", hours:"Timer (hours)", cancel:"Cancel", save:"Save", edit:"Edit hours", del:"Delete", none:"No items in this view", over:"Over by", left:"left", timer:"h timer", hint:`Ending soon = ${SOON} hours or less remaining` },
+  de: { email:"E-Mail", password:"Passwort", signIn:"Anmelden", signOut:"Abmelden", all:"Alle Einträge", active:"Aktiv", soon:"Läuft bald ab", expired:"Abgelaufen", create:"＋ Erstellen", createItem:"Eintrag erstellen", product:"Produkt", collected:"Gesammelt am", hours:"Timer (Stunden)", cancel:"Abbrechen", save:"Speichern", edit:"Stunden ändern", del:"Löschen", none:"Keine Einträge in dieser Ansicht", over:"Überfällig seit", left:"übrig", timer:"Std. Timer", hint:`Läuft bald ab = ${SOON} Stunden oder weniger verbleibend` }
 };
+const t = k => words[lang][k];
+const show = error => $("msg").textContent = error ? error.message : "";
+const localInput = ms => new Date(ms - new Date(ms).getTimezoneOffset()*60000).toISOString().slice(0,16);
+const leftOf = i => Date.parse(i.collected_at) + i.hours*36e5 - Date.now();
+const statusOf = i => leftOf(i) <= 0 ? "expired" : leftOf(i) <= SOON*36e5 ? "soon" : "active";
 
-function t(key) {
-  return (i18n[lang] && i18n[lang][key]) || i18n.en[key] || key;
+function el(tag, text = "", cls = "") {
+  const e = document.createElement(tag);
+  e.textContent = text; e.className = cls;
+  return e;
 }
 
-function applyI18n() {
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
-    if (i18n[lang][key] != null) el.textContent = i18n[lang][key];
-  });
-  document.documentElement.lang = lang;
-  $("threshold-hint").textContent = t("thresholdHint");
-  updateViewTitle();
-  document.querySelectorAll(".lang-switch button").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.lang === lang);
-  });
-  render();
-}
-
-function updateViewTitle() {
-  const titles = {
-    all: "allItems",
-    active: "active",
-    soon: "endingSoon",
-    expired: "expired"
-  };
-  $("view-title").textContent = t(titles[currentFilter] || "allItems");
-}
-
-// ── Helpers ───────────────────────────────────────────
-const show = error => {
-  const el = $("msg");
-  if (el) el.textContent = error ? error.message : "";
-};
-
-const nowLocal = () =>
-  new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-
-function formatDateTime(iso) {
-  const d = new Date(iso);
-  const pad = n => String(n).padStart(2, "0");
-  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-}
-
-function formatTime(ms) {
-  const s = Math.floor(Math.abs(ms) / 1000);
-  return `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m ${s % 60}s`;
-}
-
-function statusOf(item) {
-  const total = item.hours * 36e5;
-  const left = Date.parse(item.collected_at) + total - Date.now();
-  if (left <= 0) return "expired";
-  if (left <= ENDING_SOON_HOURS * 36e5) return "soon";
-  return "active";
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-// ── Data ──────────────────────────────────────────────
 async function load() {
   const { data, error } = await db.from("items").select("*");
   show(error);
   if (error) return;
-  const end = i => Date.parse(i.collected_at) + i.hours * 36e5;
-  items = (data || []).sort((a, b) => end(a) - end(b));
+  items = data.sort((a,b) => leftOf(a) - leftOf(b));
   render();
 }
 
-function makeCard(item) {
-  const total = item.hours * 36e5;
-  const left = Date.parse(item.collected_at) + total - Date.now();
-  const st = statusOf(item);
-  const color = st === "expired" ? "var(--late)" : st === "soon" ? "var(--soon)" : "var(--ok)";
-  const timeLabel = left <= 0
-    ? `${t("overBy")} ${formatTime(left)}`
-    : `${formatTime(left)} ${t("left")}`;
-  const pct = left <= 0 ? 100 : Math.min(100, (left / total) * 100);
+function makeCard(i) {
+  const left = leftOf(i);
+  const s = Math.floor(Math.abs(left)/1000);
+  const time = `${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m ${s%60}s`;
+  const card = el("div", "", "card");
+  card.style.setProperty("--c", `var(--${{expired:"late",soon:"soon",active:"ok"}[statusOf(i)]})`);
 
-  const card = document.createElement("div");
-  card.className = "card";
-  card.style.setProperty("--c", color);
+  const info = el("div", "", "info"), bar = el("div", "", "progress"), fill = el("div");
+  fill.style.width = (left <= 0 ? 100 : Math.min(100, left/(i.hours*36e5)*100)) + "%";
+  bar.append(fill);
+  const date = new Date(i.collected_at).toLocaleString("de-DE", { dateStyle:"medium", timeStyle:"short" });
+  info.append(el("strong", i.product), el("br"), el("small", `${i.hours}${t("timer")} · ${date}`), bar);
 
-  card.innerHTML = `
-    <div class="card-main">
-      <div class="card-title">${escapeHtml(item.product)}</div>
-      <div class="card-meta">
-        <span>${item.hours}${t("hoursTimer")}</span>
-        <span>·</span>
-        <span>${formatDateTime(item.collected_at)}</span>
-      </div>
-      <div class="progress"><div style="width:${pct}%"></div></div>
-    </div>
-    <div class="card-right">
-      <div class="card-time">${timeLabel}</div>
-      <div class="card-actions">
-        <button type="button" data-action="edit">${t("editHours")}</button>
-        <button type="button" data-action="delete">${t("delete")}</button>
-      </div>
-    </div>
-  `;
-
-  card.querySelector('[data-action="edit"]').onclick = () => openEdit(item);
-  card.querySelector('[data-action="delete"]').onclick = async () => {
-    if (!confirm(`${t("confirmDelete")} "${item.product}"?`)) return;
-    const { error } = await db.from("items").delete().eq("id", item.id);
-    show(error);
-    load();
+  const right = el("div"), edit = el("button", t("edit")), del = el("button", t("del"));
+  edit.onclick = () => openModal(i);
+  del.onclick = async () => {
+    if (!confirm(`${t("del")} "${i.product}"?`)) return;
+    const { error } = await db.from("items").delete().eq("id", i.id);
+    await load(); show(error);
   };
-
+  right.append(el("div", left <= 0 ? `${t("over")} ${time}` : `${time} ${t("left")}`, "time"), edit, " ", del);
+  card.append(info, right);
   return card;
 }
 
 function render() {
-  const counts = { all: 0, active: 0, soon: 0, expired: 0 };
-  const filtered = [];
-
-  items.forEach(i => {
-    const st = statusOf(i);
-    counts.all++;
-    counts[st]++;
-    if (currentFilter === "all" || currentFilter === st) filtered.push(i);
-  });
-
-  $("count-all").textContent = counts.all;
-  $("count-active").textContent = counts.active;
-  $("count-soon").textContent = counts.soon;
-  $("count-expired").textContent = counts.expired;
-
-  const list = $("list");
-  list.replaceChildren();
-
-  if (filtered.length === 0) {
-    list.classList.add("empty-state");
-    list.textContent = t("noItems");
-    return;
-  }
-
-  list.classList.remove("empty-state");
-  filtered.forEach(i => list.append(makeCard(i)));
+  const counts = { all: items.length, active: 0, soon: 0, expired: 0 };
+  items.forEach(i => counts[statusOf(i)]++);
+  for (const k in counts) $("count-"+k).textContent = counts[k];
+  const shown = items.filter(i => filter === "all" || statusOf(i) === filter);
+  $("list").replaceChildren(...(shown.length ? shown.map(makeCard) : [el("small", t("none"))]));
 }
 
-// ── Modal ─────────────────────────────────────────────
-function openCreate() {
-  editingId = null;
-  $("modal-title").textContent = t("createItem");
-  $("item-form").reset();
-  $("hours").value = 48;
-  $("collected").value = nowLocal();
-  $("product").disabled = false;
-  $("collected").disabled = false;
+function applyLanguage() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = t(e.dataset.i18n));
+  document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  $("view-title").textContent = t(filter);
+  $("hint").textContent = t("hint");
+  render();
+}
+
+// Pass an item to edit its hours, or nothing to create one
+function openModal(item) {
+  editingId = item ? item.id : null;
+  $("modal-title").textContent = t(item ? "edit" : "createItem");
+  $("product").value = item ? item.product : "";
+  $("collected").value = localInput(item ? Date.parse(item.collected_at) : Date.now());
+  $("hours").value = item ? item.hours : 48;
+  $("product").disabled = $("collected").disabled = !!item;
   $("modal").hidden = false;
-  $("product").focus();
 }
+const closeModal = () => $("modal").hidden = true;
 
-function openEdit(item) {
-  editingId = item.id;
-  $("modal-title").textContent = t("editHours");
-  $("product").value = item.product;
-  $("product").disabled = true;
-  $("collected").value = new Date(item.collected_at - new Date().getTimezoneOffset() * 60000)
-    .toISOString().slice(0, 16);
-  $("collected").disabled = true;
-  $("hours").value = item.hours;
-  $("modal").hidden = false;
-  $("hours").focus();
-}
-
-function closeModal() {
-  $("modal").hidden = true;
-  $("product").disabled = false;
-  $("collected").disabled = false;
-  editingId = null;
-}
-
-// ── Events ────────────────────────────────────────────
 $("login").onsubmit = async e => {
   e.preventDefault();
-  const { error } = await db.auth.signInWithPassword({
-    email: $("email").value,
-    password: $("password").value
-  });
+  const { error } = await db.auth.signInWithPassword({ email: $("email").value, password: $("password").value });
   show(error);
 };
-
 $("logout").onclick = () => db.auth.signOut();
-
-$("open-create").onclick = openCreate;
-$("open-create-top").onclick = openCreate;
-$("modal-cancel").onclick = closeModal;
-
+$("open-create").onclick = () => openModal();
+$("cancel").onclick = closeModal;
 $("item-form").onsubmit = async e => {
   e.preventDefault();
   const hours = Number($("hours").value);
-  if (!(hours > 0)) return;
-
-  if (editingId) {
-    const { error } = await db.from("items").update({ hours }).eq("id", editingId);
-    show(error);
-  } else {
-    const { error } = await db.from("items").insert({
-      product: $("product").value.trim(),
-      collected_at: new Date($("collected").value).toISOString(),
-      hours
-    });
-    show(error);
-  }
-  closeModal();
-  load();
+  const { error } = editingId
+    ? await db.from("items").update({ hours }).eq("id", editingId)
+    : await db.from("items").insert({ product: $("product").value.trim(), collected_at: new Date($("collected").value).toISOString(), hours });
+  show(error);
+  if (error) return;
+  closeModal(); load();
 };
-
-$("modal").onclick = e => {
-  if (e.target === $("modal")) closeModal();
-};
-
-// Sidebar filters
-document.querySelectorAll(".filter-btn").forEach(btn => {
-  btn.onclick = () => {
-    currentFilter = btn.dataset.filter;
-    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    updateViewTitle();
-    render();
-  };
+document.querySelectorAll("[data-filter]").forEach(btn => btn.onclick = () => {
+  filter = btn.dataset.filter;
+  document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b === btn));
+  $("view-title").textContent = t(filter);
+  render();
 });
-
-// Language switch
-document.querySelectorAll(".lang-switch button").forEach(btn => {
-  btn.onclick = () => {
-    lang = btn.dataset.lang;
-    localStorage.setItem("ct-lang", lang);
-    applyI18n();
-  };
+document.querySelectorAll("[data-lang]").forEach(btn => btn.onclick = () => {
+  lang = btn.dataset.lang;
+  try { localStorage.setItem("ct-lang", lang); } catch {}
+  applyLanguage();
 });
-
 db.auth.onAuthStateChange((_, session) => {
   $("login-view").hidden = !!session;
   $("app-view").hidden = !session;
-  if (session) {
-    setTimeout(load, 0);
-  } else {
-    items = [];
-    render();
-    $("password").value = "";
-  }
+  if (session) setTimeout(load, 0);
+  else { items = []; closeModal(); render(); $("password").value = ""; }
 });
 
-// Init language
-applyI18n();
-
+applyLanguage();
 setInterval(render, 1000);
-setInterval(() => {
-  if (!$("app-view").hidden) load();
-}, 60000);
+setInterval(() => { if (!$("app-view").hidden) load(); }, 60000);
 </script>
 </body>
 </html>
