@@ -6,353 +6,663 @@
 <title>Collection Timer</title>
 <style>
   :root {
-    --bg: #f4f6f8;
-    --card: #ffffff;
-    --ink: #1a2332;
-    --muted: #5c6b7a;
-    --line: #d8e0e8;
-    --brand: #1e4d7b;
-    --brand-hover: #163a5c;
-    --ok: #1a8a4a;
-    --soon: #c47a00;
-    --late: #c23030;
-    --radius: 10px;
-    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+    /* Easy to retheme – change these */
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --ink: #172b4d;
+    --muted: #5e6c84;
+    --border: #dfe1e6;
+    --brand: #0052cc;
+    --brand-hover: #0747a6;
+    --ok: #00875a;
+    --soon: #ff8b00;
+    --late: #de350b;
+    --sidebar: #0747a6;
+    --sidebar-text: #deebff;
+    --radius: 6px;
+    --shadow: 0 1px 1px rgba(9,30,66,.13), 0 0 1px rgba(9,30,66,.13);
     color-scheme: light;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #12181f;
-      --card: #1c242e;
-      --ink: #e8eef4;
-      --muted: #8b9aab;
-      --line: #2e3a48;
-      --brand: #3d7ab8;
-      --brand-hover: #4d8ac8;
-      --ok: #3dba6e;
-      --soon: #e8a020;
-      --late: #e85a5a;
-      --shadow: 0 1px 3px rgba(0,0,0,.25), 0 4px 14px rgba(0,0,0,.2);
-      color-scheme: dark;
-    }
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
+    font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
     background: var(--bg);
     color: var(--ink);
-    font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    padding: 24px 16px 48px;
     min-height: 100vh;
-  }
-
-  main {
-    max-width: 640px;
-    margin: 0 auto;
-  }
-
-  h1 {
-    font-size: 1.35rem;
-    font-weight: 650;
-    letter-spacing: -0.02em;
   }
 
   [hidden] { display: none !important; }
 
-  /* ── Cards / forms ── */
-  form, .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 20px;
+  /* ═══════════ LOGIN ═══════════ */
+  #login-view {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    padding: 24px;
   }
 
-  form { display: grid; gap: 14px; }
+  .login-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(9,30,66,.12);
+    padding: 40px 36px;
+  }
 
-  label {
+  .login-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .login-logo .mark {
+    width: 36px;
+    height: 36px;
+    background: var(--brand);
+    border-radius: 8px;
     display: grid;
-    gap: 5px;
-    font-size: 0.82rem;
-    font-weight: 500;
+    place-items: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  .login-logo h1 {
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .login-card p.sub {
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .field label {
+    font-size: 0.8rem;
+    font-weight: 600;
     color: var(--muted);
   }
 
-  input {
+  input, select, textarea {
     font: inherit;
     padding: 10px 12px;
-    border: 1px solid var(--line);
-    border-radius: 7px;
-    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    background: #fafbfc;
     color: var(--ink);
-    transition: border-color .15s;
+    transition: border-color .15s, background .15s;
   }
 
   input:focus {
     outline: none;
     border-color: var(--brand);
+    background: #fff;
   }
 
-  button {
+  .btn {
     font: inherit;
-    font-weight: 550;
-    padding: 10px 16px;
-    border-radius: 7px;
-    border: 1px solid var(--line);
-    background: var(--card);
-    color: var(--ink);
-    cursor: pointer;
-    transition: background .15s, border-color .15s;
-  }
-
-  button:hover { background: var(--bg); }
-
-  .primary {
-    background: var(--brand);
-    border-color: var(--brand);
-    color: #fff;
-  }
-
-  .primary:hover {
-    background: var(--brand-hover);
-    border-color: var(--brand-hover);
-  }
-
-  /* ── Header ── */
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-  }
-
-  header button {
-    font-size: 0.85rem;
-    padding: 7px 12px;
-    color: var(--muted);
-  }
-
-  /* ── List ── */
-  ul {
-    list-style: none;
-    margin-top: 20px;
-    display: grid;
-    gap: 12px;
-  }
-
-  li {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-left: 5px solid var(--c);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 14px 16px;
-  }
-
-  .row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .status {
-    font-size: 0.8rem;
     font-weight: 600;
-    color: var(--c);
-    letter-spacing: 0.01em;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    transition: background .15s, box-shadow .15s;
   }
 
-  .bar {
-    height: 6px;
-    background: var(--line);
-    border-radius: 3px;
-    margin: 10px 0 8px;
-    overflow: hidden;
+  .btn-primary {
+    background: var(--brand);
+    color: #fff;
+    width: 100%;
+    padding: 12px;
   }
 
-  .bar div {
-    height: 100%;
-    background: var(--c);
-    border-radius: 3px;
-    transition: width .4s ease;
+  .btn-primary:hover { background: var(--brand-hover); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
   }
 
-  .time {
-    font-variant-numeric: tabular-nums;
-    font-size: 0.9rem;
-    font-weight: 500;
-  }
+  .btn-ghost:hover { background: #f4f5f7; }
 
-  .actions {
-    display: flex;
-    gap: 6px;
-  }
-
-  .actions button {
-    font-size: 0.8rem;
+  .btn-sm {
     padding: 5px 10px;
-    color: var(--muted);
-  }
-
-  small {
-    display: block;
-    margin-top: 8px;
-    font-size: 0.78rem;
-    color: var(--muted);
+    font-size: 0.8rem;
   }
 
   #msg {
     color: var(--late);
-    font-size: 0.9rem;
-    margin-bottom: 12px;
+    font-size: 0.875rem;
     min-height: 1.3em;
+    margin-bottom: 12px;
   }
 
-  #login h1 { margin-bottom: 4px; }
+  /* ═══════════ APP SHELL (Jira-like) ═══════════ */
+  #app-view {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+  }
 
-  #login .sub {
-    font-size: 0.9rem;
+  /* Sidebar */
+  .sidebar {
+    background: var(--sidebar);
+    color: var(--sidebar-text);
+    display: flex;
+    flex-direction: column;
+    padding: 16px 12px;
+  }
+
+  .sidebar .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px 20px;
+    font-weight: 650;
+    font-size: 1.05rem;
+  }
+
+  .sidebar .brand .mark {
+    width: 28px;
+    height: 28px;
+    background: #fff;
+    color: var(--sidebar);
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+  }
+
+  .nav a, .nav button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: var(--radius);
+    color: var(--sidebar-text);
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+    opacity: 0.9;
+  }
+
+  .nav a:hover, .nav button:hover,
+  .nav a.active {
+    background: rgba(255,255,255,.12);
+    opacity: 1;
+  }
+
+  .sidebar-footer {
+    padding: 12px 8px 4px;
+    border-top: 1px solid rgba(255,255,255,.15);
+    margin-top: 12px;
+  }
+
+  /* Main */
+  .main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .topbar h2 {
+    font-size: 1.15rem;
+    font-weight: 650;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Board */
+  .board {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 16px 20px 32px;
+    overflow-x: auto;
+    align-content: start;
+  }
+
+  .column {
+    background: #ebecf0;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+    max-height: calc(100vh - 110px);
+  }
+
+  .column-header {
+    padding: 12px 14px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 650;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .column-header .count {
+    background: rgba(9,30,66,.08);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 10px;
+  }
+
+  .column-body {
+    padding: 4px 8px 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  /* Cards (Jira-style) */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 12px 14px;
+    border-left: 4px solid var(--c, var(--border));
+    cursor: default;
+    transition: box-shadow .15s;
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 8px -2px rgba(9,30,66,.15), 0 0 1px rgba(9,30,66,.2);
+  }
+
+  .card-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    word-break: break-word;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    font-size: 0.78rem;
     color: var(--muted);
     margin-bottom: 8px;
   }
 
-  #add {
-    margin-bottom: 4px;
+  .card-time {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--c);
+  }
+
+  .progress {
+    height: 4px;
+    background: #dfe1e6;
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 8px 0 10px;
+  }
+
+  .progress > div {
+    height: 100%;
+    background: var(--c);
+    border-radius: 2px;
+    transition: width .4s ease;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 6px;
+    opacity: 0.7;
+  }
+
+  .card:hover .card-actions { opacity: 1; }
+
+  .card-actions button {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 3px 8px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .card-actions button:hover {
+    background: #f4f5f7;
+    color: var(--ink);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(9,30,66,.4);
+    display: grid;
+    place-items: center;
+    z-index: 100;
+    padding: 20px;
+  }
+
+  .modal {
+    background: var(--surface);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 8px 32px rgba(9,30,66,.25);
+    padding: 24px;
+  }
+
+  .modal h3 {
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 24px 12px;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    #app-view { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .board { grid-template-columns: 1fr; }
+    .column { max-height: none; }
   }
 </style>
 </head>
 <body>
-<main>
-  <p id="msg" role="alert"></p>
 
-  <form id="login" hidden>
-    <h1>Collection Timer</h1>
-    <p class="sub">Sign in to manage your collection windows</p>
-    <label>Email
-      <input id="email" type="email" required autocomplete="username" placeholder="you@example.com">
-    </label>
-    <label>Password
-      <input id="password" type="password" required autocomplete="current-password">
-    </label>
-    <button class="primary">Sign in</button>
-  </form>
-
-  <section id="app" hidden>
-    <header>
+<!-- ═══════════ LOGIN ═══════════ -->
+<div id="login-view">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="mark">C</div>
       <h1>Collection Timer</h1>
-      <button id="logout">Sign out</button>
+    </div>
+    <p class="sub">Sign in to manage your collection windows</p>
+    <p id="msg" role="alert"></p>
+    <form id="login">
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" required autocomplete="username" placeholder="you@company.com">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary">Sign in</button>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════ APP (Jira-style) ═══════════ -->
+<div id="app-view" hidden>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">C</div>
+      Collection
+    </div>
+    <nav class="nav">
+      <a href="#" class="active">📋 Board</a>
+      <button type="button" id="open-create">＋ Create item</button>
+    </nav>
+    <div class="sidebar-footer">
+      <button type="button" id="logout" class="btn btn-ghost" style="width:100%;color:#deebff;border-color:rgba(255,255,255,.25)">
+        Sign out
+      </button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h2>Collection Board</h2>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="open-create-top">＋ Create</button>
+      </div>
     </header>
 
-    <form id="add">
-      <label>Product
-        <input id="product" required maxlength="120" placeholder="e.g. Vintage camera">
-      </label>
-      <label>Collected on
-        <input id="collected" type="datetime-local" required>
-      </label>
-      <label>Timer (hours)
-        <input id="hours" type="number" min="1" step="any" value="48" required>
-      </label>
-      <button class="primary">Add product</button>
-    </form>
+    <div class="board">
+      <div class="column" data-status="active">
+        <div class="column-header">
+          <span>🟢 Active</span>
+          <span class="count" id="count-active">0</span>
+        </div>
+        <div class="column-body" id="col-active"></div>
+      </div>
+      <div class="column" data-status="soon">
+        <div class="column-header">
+          <span>🟠 Ending soon</span>
+          <span class="count" id="count-soon">0</span>
+        </div>
+        <div class="column-body" id="col-soon"></div>
+      </div>
+      <div class="column" data-status="expired">
+        <div class="column-header">
+          <span>🔴 Expired</span>
+          <span class="count" id="count-expired">0</span>
+        </div>
+        <div class="column-body" id="col-expired"></div>
+      </div>
+    </div>
+  </div>
+</div>
 
-    <ul id="list"></ul>
-  </section>
-</main>
+<!-- Create / Edit modal -->
+<div id="modal" class="modal-backdrop" hidden>
+  <div class="modal">
+    <h3 id="modal-title">Create item</h3>
+    <form id="item-form">
+      <div class="field">
+        <label for="product">Product</label>
+        <input id="product" required maxlength="120" placeholder="e.g. Vintage camera">
+      </div>
+      <div class="field">
+        <label for="collected">Collected on</label>
+        <input id="collected" type="datetime-local" required>
+      </div>
+      <div class="field">
+        <label for="hours">Timer (hours)</label>
+        <input id="hours" type="number" min="1" step="any" value="48" required>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="modal-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-
 const SUPABASE_URL = "https://fvvtoestgfciadruoelg.supabase.co";
 const SUPABASE_KEY = "sb_publishable_rs_GsWSKjEUAEMnuXcqEvw_cgYUGtBs";
 
 const $ = id => document.getElementById(id);
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let items = [];
+let editingId = null;
 
-const show = error => $("msg").textContent = error ? error.message : "";
-const nowLocal = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+const show = error => {
+  const el = $("msg");
+  if (el) el.textContent = error ? error.message : "";
+};
+
+const nowLocal = () =>
+  new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
 async function load() {
   const { data, error } = await db.from("items").select("*");
   show(error);
   if (error) return;
   const end = i => Date.parse(i.collected_at) + i.hours * 36e5;
-  items = data.sort((a, b) => end(a) - end(b));
+  items = (data || []).sort((a, b) => end(a) - end(b));
   render();
 }
 
-function el(tag, text, cls) {
-  const e = document.createElement(tag);
-  if (text) e.textContent = text;
-  if (cls) e.className = cls;
-  return e;
+function statusOf(item) {
+  const total = item.hours * 36e5;
+  const left = Date.parse(item.collected_at) + total - Date.now();
+  if (left <= 0) return "expired";
+  if (left < total * 0.25) return "soon";
+  return "active";
+}
+
+function formatTime(ms) {
+  const s = Math.floor(Math.abs(ms) / 1000);
+  return `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m ${s % 60}s`;
+}
+
+function makeCard(item) {
+  const total = item.hours * 36e5;
+  const left = Date.parse(item.collected_at) + total - Date.now();
+  const st = statusOf(item);
+  const color = st === "expired" ? "var(--late)" : st === "soon" ? "var(--soon)" : "var(--ok)";
+  const timeLabel = left <= 0 ? `Over by ${formatTime(left)}` : `${formatTime(left)} left`;
+  const pct = left <= 0 ? 100 : Math.min(100, (left / total) * 100);
+
+  const card = document.createElement("div");
+  card.className = "card";
+  card.style.setProperty("--c", color);
+
+  card.innerHTML = `
+    <div class="card-title">${escapeHtml(item.product)}</div>
+    <div class="card-meta">
+      <span>${item.hours}h timer</span>
+      <span>·</span>
+      <span>${new Date(item.collected_at).toLocaleString()}</span>
+    </div>
+    <div class="card-time">${timeLabel}</div>
+    <div class="progress"><div style="width:${pct}%"></div></div>
+    <div class="card-actions">
+      <button type="button" data-action="edit">Edit hours</button>
+      <button type="button" data-action="delete">Delete</button>
+    </div>
+  `;
+
+  card.querySelector('[data-action="edit"]').onclick = () => openEdit(item);
+  card.querySelector('[data-action="delete"]').onclick = async () => {
+    if (!confirm(`Delete "${item.product}"?`)) return;
+    const { error } = await db.from("items").delete().eq("id", item.id);
+    show(error);
+    load();
+  };
+
+  return card;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 function render() {
-  $("list").replaceChildren(...items.map(i => {
-    const total = i.hours * 36e5;
-    const left = Date.parse(i.collected_at) + total - Date.now();
-    const [label, color] = left <= 0
-      ? ["Expired", "--late"]
-      : left < total * 0.25
-        ? ["Ending soon", "--soon"]
-        : ["Active", "--ok"];
+  const cols = { active: [], soon: [], expired: [] };
+  items.forEach(i => cols[statusOf(i)].push(i));
 
-    const s = Math.floor(Math.abs(left) / 1000);
-    const time = `${Math.floor(s / 3600)}h ${Math.floor(s % 3600 / 60)}m ${s % 60}s`;
-
-    const li = el("li");
-    li.style.setProperty("--c", `var(${color})`);
-
-    const top = el("div", "", "row");
-    top.append(el("strong", i.product), el("span", label, "status"));
-
-    const bar = el("div", "", "bar");
-    const fill = el("div");
-    fill.style.width = (left <= 0 ? 100 : Math.min(100, left / total * 100)) + "%";
-    bar.append(fill);
-
-    const bottom = el("div", "", "row");
-    const edit = el("button", "Edit hours");
-    const del = el("button", "Delete");
-
-    edit.onclick = async () => {
-      const h = Number(prompt("Timer length in hours", i.hours));
-      if (!(h > 0)) return;
-      const { error } = await db.from("items").update({ hours: h }).eq("id", i.id);
-      show(error);
-      load();
-    };
-
-    del.onclick = async () => {
-      if (!confirm(`Delete ${i.product}?`)) return;
-      const { error } = await db.from("items").delete().eq("id", i.id);
-      show(error);
-      load();
-    };
-
-    const actions = el("span", "", "actions");
-    actions.append(edit, del);
-    bottom.append(
-      el("span", left <= 0 ? `Over by ${time}` : `${time} left`, "time"),
-      actions
-    );
-
-    li.append(
-      top,
-      bar,
-      bottom,
-      el("small", `Collected ${new Date(i.collected_at).toLocaleString()} · ${i.hours}h timer`)
-    );
-    return li;
-  }));
+  for (const key of ["active", "soon", "expired"]) {
+    const body = $(`col-${key}`);
+    body.replaceChildren();
+    if (cols[key].length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "No items";
+      body.append(empty);
+    } else {
+      cols[key].forEach(i => body.append(makeCard(i)));
+    }
+    $(`count-${key}`).textContent = cols[key].length;
+  }
 }
 
+/* Modal helpers */
+function openCreate() {
+  editingId = null;
+  $("modal-title").textContent = "Create item";
+  $("item-form").reset();
+  $("hours").value = 48;
+  $("collected").value = nowLocal();
+  $("modal").hidden = false;
+  $("product").focus();
+}
+
+function openEdit(item) {
+  editingId = item.id;
+  $("modal-title").textContent = "Edit timer";
+  $("product").value = item.product;
+  $("product").disabled = true;          // only hours change for now
+  $("collected").value = new Date(item.collected_at - new Date().getTimezoneOffset() * 60000)
+    .toISOString().slice(0, 16);
+  $("collected").disabled = true;
+  $("hours").value = item.hours;
+  $("modal").hidden = false;
+  $("hours").focus();
+}
+
+function closeModal() {
+  $("modal").hidden = true;
+  $("product").disabled = false;
+  $("collected").disabled = false;
+  editingId = null;
+}
+
+/* Events */
 $("login").onsubmit = async e => {
   e.preventDefault();
   const { error } = await db.auth.signInWithPassword({
@@ -364,26 +674,41 @@ $("login").onsubmit = async e => {
 
 $("logout").onclick = () => db.auth.signOut();
 
-$("add").onsubmit = async e => {
+$("open-create").onclick = openCreate;
+$("open-create-top").onclick = openCreate;
+$("modal-cancel").onclick = closeModal;
+
+$("item-form").onsubmit = async e => {
   e.preventDefault();
-  const { error } = await db.from("items").insert({
-    product: $("product").value.trim(),
-    collected_at: new Date($("collected").value).toISOString(),
-    hours: Number($("hours").value)
-  });
-  show(error);
-  if (error) return;
-  $("add").reset();
-  $("collected").value = nowLocal();
+  const hours = Number($("hours").value);
+  if (!(hours > 0)) return;
+
+  if (editingId) {
+    const { error } = await db.from("items").update({ hours }).eq("id", editingId);
+    show(error);
+  } else {
+    const { error } = await db.from("items").insert({
+      product: $("product").value.trim(),
+      collected_at: new Date($("collected").value).toISOString(),
+      hours
+    });
+    show(error);
+  }
+  closeModal();
   load();
 };
 
+// Close modal on backdrop click
+$("modal").onclick = e => {
+  if (e.target === $("modal")) closeModal();
+};
+
 db.auth.onAuthStateChange((_, session) => {
-  $("login").hidden = !!session;
-  $("app").hidden = !session;
-  $("collected").value = nowLocal();
-  if (session) setTimeout(load, 0);
-  else {
+  $("login-view").hidden = !!session;
+  $("app-view").hidden = !session;
+  if (session) {
+    setTimeout(load, 0);
+  } else {
     items = [];
     render();
     $("password").value = "";
@@ -391,7 +716,9 @@ db.auth.onAuthStateChange((_, session) => {
 });
 
 setInterval(render, 1000);
-setInterval(() => { if (!$("app").hidden) load(); }, 60000);
+setInterval(() => {
+  if (!$("app-view").hidden) load();
+}, 60000);
 </script>
 </body>
 </html>
