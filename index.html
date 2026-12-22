@@ -3,57 +3,270 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Collection timer</title>
+<title>Collection Timer</title>
 <style>
-:root{--bg:#eef1f4;--card:#fff;--ink:#17212b;--muted:#5d6b78;--line:#ccd4dc;--brand:#1f4e79;--ok:#1d8a4e;--soon:#c77700;--late:#c62f2f;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#141a21;--card:#1d252e;--ink:#e8edf2;--muted:#9aa8b5;--line:#35414d;--brand:#3d7ab5;--ok:#3dbb75;--soon:#f0a020;--late:#f06060;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:16px}
-main{max-width:720px;margin:auto}
-h1{font-size:1.5rem}
-[hidden]{display:none!important}
-form{display:grid;gap:10px;background:var(--card);padding:16px;border-radius:8px}
-label{display:grid;gap:4px;color:var(--muted);font-size:.9rem}
-input,button{font:inherit;padding:9px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-button{cursor:pointer}
-.primary{background:var(--brand);border-color:var(--brand);color:#fff}
-header{display:flex;justify-content:space-between;align-items:center}
-ul{list-style:none;padding:0}
-li{background:var(--card);border-left:8px solid var(--c);border-radius:6px;padding:12px;margin-bottom:10px}
-.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
-.status{color:var(--c);font-weight:600}
-.bar{height:8px;background:var(--line);border-radius:4px;margin:8px 0;overflow:hidden}
-.bar div{height:100%;background:var(--c)}
-small{color:var(--muted)}
-#msg{color:var(--late)}
+  :root {
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --ink: #1a2332;
+    --muted: #5c6b7a;
+    --line: #d8e0e8;
+    --brand: #1e4d7b;
+    --brand-hover: #163a5c;
+    --ok: #1a8a4a;
+    --soon: #c47a00;
+    --late: #c23030;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12181f;
+      --card: #1c242e;
+      --ink: #e8eef4;
+      --muted: #8b9aab;
+      --line: #2e3a48;
+      --brand: #3d7ab8;
+      --brand-hover: #4d8ac8;
+      --ok: #3dba6e;
+      --soon: #e8a020;
+      --late: #e85a5a;
+      --shadow: 0 1px 3px rgba(0,0,0,.25), 0 4px 14px rgba(0,0,0,.2);
+      color-scheme: dark;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 24px 16px 48px;
+    min-height: 100vh;
+  }
+
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: 1.35rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  [hidden] { display: none !important; }
+
+  /* ── Cards / forms ── */
+  form, .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+  }
+
+  form { display: grid; gap: 14px; }
+
+  label {
+    display: grid;
+    gap: 5px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  input {
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--bg);
+    color: var(--ink);
+    transition: border-color .15s;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: var(--brand);
+  }
+
+  button {
+    font: inherit;
+    font-weight: 550;
+    padding: 10px 16px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+
+  button:hover { background: var(--bg); }
+
+  .primary {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+
+  .primary:hover {
+    background: var(--brand-hover);
+    border-color: var(--brand-hover);
+  }
+
+  /* ── Header ── */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  header button {
+    font-size: 0.85rem;
+    padding: 7px 12px;
+    color: var(--muted);
+  }
+
+  /* ── List ── */
+  ul {
+    list-style: none;
+    margin-top: 20px;
+    display: grid;
+    gap: 12px;
+  }
+
+  li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--c);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px 16px;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .status {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--c);
+    letter-spacing: 0.01em;
+  }
+
+  .bar {
+    height: 6px;
+    background: var(--line);
+    border-radius: 3px;
+    margin: 10px 0 8px;
+    overflow: hidden;
+  }
+
+  .bar div {
+    height: 100%;
+    background: var(--c);
+    border-radius: 3px;
+    transition: width .4s ease;
+  }
+
+  .time {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .actions button {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+    color: var(--muted);
+  }
+
+  small {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  #msg {
+    color: var(--late);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    min-height: 1.3em;
+  }
+
+  #login h1 { margin-bottom: 4px; }
+
+  #login .sub {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  #add {
+    margin-bottom: 4px;
+  }
 </style>
 </head>
 <body>
 <main>
-<p id="msg" role="alert"></p>
+  <p id="msg" role="alert"></p>
 
-<form id="login" hidden>
-  <h1>Sign in</h1>
-  <label>Email<input id="email" type="email" required autocomplete="username"></label>
-  <label>Password<input id="password" type="password" required autocomplete="current-password"></label>
-  <button class="primary">Sign in</button>
-</form>
-
-<section id="app" hidden>
-  <header><h1>Collection timer</h1><button id="logout">Sign out</button></header>
-  <form id="add">
-    <label>Product<input id="product" required maxlength="120"></label>
-    <label>Collected on<input id="collected" type="datetime-local" required></label>
-    <label>Timer (hours)<input id="hours" type="number" min="1" step="any" value="48" required></label>
-    <button class="primary">Add product</button>
+  <form id="login" hidden>
+    <h1>Collection Timer</h1>
+    <p class="sub">Sign in to manage your collection windows</p>
+    <label>Email
+      <input id="email" type="email" required autocomplete="username" placeholder="you@example.com">
+    </label>
+    <label>Password
+      <input id="password" type="password" required autocomplete="current-password">
+    </label>
+    <button class="primary">Sign in</button>
   </form>
-  <ul id="list"></ul>
-</section>
+
+  <section id="app" hidden>
+    <header>
+      <h1>Collection Timer</h1>
+      <button id="logout">Sign out</button>
+    </header>
+
+    <form id="add">
+      <label>Product
+        <input id="product" required maxlength="120" placeholder="e.g. Vintage camera">
+      </label>
+      <label>Collected on
+        <input id="collected" type="datetime-local" required>
+      </label>
+      <label>Timer (hours)
+        <input id="hours" type="number" min="1" step="any" value="48" required>
+      </label>
+      <button class="primary">Add product</button>
+    </form>
+
+    <ul id="list"></ul>
+  </section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-// 1. PASTE YOUR TWO VALUES HERE
+
 const SUPABASE_URL = "https://fvvtoestgfciadruoelg.supabase.co";
 const SUPABASE_KEY = "sb_publishable_rs_GsWSKjEUAEMnuXcqEvw_cgYUGtBs";
 
@@ -62,14 +275,14 @@ const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let items = [];
 
 const show = error => $("msg").textContent = error ? error.message : "";
-const nowLocal = () => new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
+const nowLocal = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
 async function load() {
   const { data, error } = await db.from("items").select("*");
   show(error);
   if (error) return;
-  const end = i => Date.parse(i.collected_at) + i.hours*36e5;
-  items = data.sort((a,b) => end(a) - end(b));
+  const end = i => Date.parse(i.collected_at) + i.hours * 36e5;
+  items = data.sort((a, b) => end(a) - end(b));
   render();
 }
 
@@ -82,49 +295,75 @@ function el(tag, text, cls) {
 
 function render() {
   $("list").replaceChildren(...items.map(i => {
-    const total = i.hours*36e5;
+    const total = i.hours * 36e5;
     const left = Date.parse(i.collected_at) + total - Date.now();
-    // Orange during the last 25% of the timer
-    const [label, color] = left <= 0 ? ["🔴 Expired","--late"]
-      : left < total*0.25 ? ["🟠 Ending soon","--soon"] : ["🟢 Active","--ok"];
-    const s = Math.floor(Math.abs(left)/1000);
-    const time = `${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m ${s%60}s`;
+    const [label, color] = left <= 0
+      ? ["Expired", "--late"]
+      : left < total * 0.25
+        ? ["Ending soon", "--soon"]
+        : ["Active", "--ok"];
 
-    const li = el("li"); li.style.setProperty("--c", `var(${color})`);
-    const top = el("div","","row");
+    const s = Math.floor(Math.abs(left) / 1000);
+    const time = `${Math.floor(s / 3600)}h ${Math.floor(s % 3600 / 60)}m ${s % 60}s`;
+
+    const li = el("li");
+    li.style.setProperty("--c", `var(${color})`);
+
+    const top = el("div", "", "row");
     top.append(el("strong", i.product), el("span", label, "status"));
-    const bar = el("div","","bar"), fill = el("div");
-    fill.style.width = (left <= 0 ? 100 : Math.min(100, left/total*100)) + "%";
+
+    const bar = el("div", "", "bar");
+    const fill = el("div");
+    fill.style.width = (left <= 0 ? 100 : Math.min(100, left / total * 100)) + "%";
     bar.append(fill);
 
-    const bottom = el("div","","row");
-    const edit = el("button","Change hours"), del = el("button","Delete");
+    const bottom = el("div", "", "row");
+    const edit = el("button", "Edit hours");
+    const del = el("button", "Delete");
+
     edit.onclick = async () => {
       const h = Number(prompt("Timer length in hours", i.hours));
       if (!(h > 0)) return;
       const { error } = await db.from("items").update({ hours: h }).eq("id", i.id);
-      show(error); load();
+      show(error);
+      load();
     };
+
     del.onclick = async () => {
       if (!confirm(`Delete ${i.product}?`)) return;
       const { error } = await db.from("items").delete().eq("id", i.id);
-      show(error); load();
+      show(error);
+      load();
     };
-    const actions = el("span"); actions.append(edit, " ", del);
-    bottom.append(el("span", left <= 0 ? `Over by ${time}` : `${time} left`), actions);
 
-    li.append(top, bar, bottom,
-      el("small", `Collected ${new Date(i.collected_at).toLocaleString()}, ${i.hours}h timer`));
+    const actions = el("span", "", "actions");
+    actions.append(edit, del);
+    bottom.append(
+      el("span", left <= 0 ? `Over by ${time}` : `${time} left`, "time"),
+      actions
+    );
+
+    li.append(
+      top,
+      bar,
+      bottom,
+      el("small", `Collected ${new Date(i.collected_at).toLocaleString()} · ${i.hours}h timer`)
+    );
     return li;
   }));
 }
 
 $("login").onsubmit = async e => {
   e.preventDefault();
-  const { error } = await db.auth.signInWithPassword({ email: $("email").value, password: $("password").value });
+  const { error } = await db.auth.signInWithPassword({
+    email: $("email").value,
+    password: $("password").value
+  });
   show(error);
 };
+
 $("logout").onclick = () => db.auth.signOut();
+
 $("add").onsubmit = async e => {
   e.preventDefault();
   const { error } = await db.from("items").insert({
@@ -134,7 +373,9 @@ $("add").onsubmit = async e => {
   });
   show(error);
   if (error) return;
-  $("add").reset(); $("collected").value = nowLocal(); load();
+  $("add").reset();
+  $("collected").value = nowLocal();
+  load();
 };
 
 db.auth.onAuthStateChange((_, session) => {
@@ -142,8 +383,13 @@ db.auth.onAuthStateChange((_, session) => {
   $("app").hidden = !session;
   $("collected").value = nowLocal();
   if (session) setTimeout(load, 0);
-  else { items = []; render(); $("password").value = ""; }
+  else {
+    items = [];
+    render();
+    $("password").value = "";
+  }
 });
+
 setInterval(render, 1000);
 setInterval(() => { if (!$("app").hidden) load(); }, 60000);
 </script>
