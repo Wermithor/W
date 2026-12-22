@@ -461,9 +461,6 @@
       </button>
 
       <div class="nav-section" data-i18n="actions">Actions</div>
-      <button type="button" id="open-create">
-        <span data-i18n="createItem">＋ Create item</span>
-      </button>
     </nav>
 
     <div class="sidebar-footer">
@@ -636,7 +633,6 @@ const show = error => {
 const nowLocal = () =>
   new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
-// 24-hour format, no AM/PM
 function formatDateTime(iso) {
   const d = new Date(iso);
   const pad = n => String(n).padStart(2, "0");
