@@ -1,863 +1,180 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Collection Timer</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #f4f5f7;
-    --surface: #ffffff;
-    --ink: #172b4d;
-    --muted: #5e6c84;
-    --border: #dfe1e6;
-    --brand: #0052cc;
-    --brand-hover: #0747a6;
-    --ok: #00875a;
-    --soon: #ff8b00;
-    --late: #de350b;
-    --sidebar: #0747a6;
-    --sidebar-text: #deebff;
-    --radius: 6px;
-    --shadow: 0 1px 1px rgba(9,30,66,.13), 0 0 1px rgba(9,30,66,.13);
-    color-scheme: light;
-  }
+:root{--ink:#151c30;--mut:#535e75;--line:#e2e7f0;--soft:#f5f7fb;--blue:#324ad8;--navy:#172348}
+*{box-sizing:border-box;margin:0}body{font:13px Inter,system-ui,sans-serif;color:var(--ink);background:var(--soft)}
+[hidden]{display:none!important}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;flex:none}
+.brand{display:flex;gap:12px;align-items:center;font-size:22px;font-weight:700}.brand i{width:37px;height:37px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.primary,.danger{background:var(--blue);color:#fff;border-radius:8px;padding:12px 16px;font-weight:600;display:inline-flex;gap:8px;justify-content:center;align-items:center}.danger{background:#a43248}
+.plain{border:1px solid var(--line);border-radius:8px;padding:11px 16px}
+label{display:grid;gap:6px;font-weight:600;font-size:12px}input{width:100%;padding:11px;border:1px solid #d9e0ec;border-radius:7px;background:#fff}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--navy)}
+#login form{width:min(400px,100%);background:#fff;border-radius:16px;padding:32px;display:grid;gap:18px}
+#app{display:grid;grid-template-columns:234px 1fr;min-height:100vh}
+aside{background:#fff;padding:27px 16px;display:flex;flex-direction:column;gap:4px}
+aside .brand{margin-bottom:32px}
+.nav{display:flex;gap:10px;align-items:center;padding:10px;border-radius:8px;font-weight:500;text-align:left}
+.nav.on{background:#ebefff;color:#283bb3;font-weight:600}.nav b{margin-left:auto;font:500 10px 'IBM Plex Mono',monospace;background:var(--soft);padding:4px 5px;border-radius:5px}
+.bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:4px}
+.lang{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:3px;margin-bottom:12px}
+.lang button{padding:7px;border-radius:6px;font-size:12px}.lang .on{background:#fff;font-weight:600;box-shadow:0 0 0 1px var(--line)}
+main{padding:28px 36px;min-width:0}.row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:38px;letter-spacing:-.02em}h2{font-size:20px}.mut{color:var(--mut)}
+.head{margin:30px 0 22px}
+.hero{background:var(--navy);color:#fff;border-radius:14px;display:flex;justify-content:space-between;flex-wrap:wrap;overflow:hidden;min-height:153px}
+.hero>div{padding:24px}.hero small{color:#c7f782;font-weight:700}.hero h3{font-size:26px;margin:8px 0}.hero p{color:#bac8f1}
+.count{background:#202f5b;display:flex;gap:24px;align-items:center}
+.units{display:flex;gap:18px;text-align:center;font:500 31px 'IBM Plex Mono',monospace}.units span{display:block;font:600 9px Inter,sans-serif;color:#bac8f1}
+.dial{width:100px;height:100px;border-radius:50%;display:grid;place-items:center}.dial::after{content:"";width:82px;height:82px;border-radius:50%;background:#202f5b}
+.legend{display:flex;gap:15px;font-size:11px;color:var(--mut)}.dot::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:6px}
+.table{background:#fff;border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:680px}th{background:#f9fafd;text-align:left;font-size:11px;color:var(--mut)}th,td{padding:14px 18px;border-bottom:1px solid var(--line)}td small{display:block;color:var(--mut);margin-top:3px}
+.mono{font:500 14px 'IBM Plex Mono',monospace}progress{width:145px;height:7px;accent-color:var(--blue);margin-right:8px}
+.badge{padding:5px 10px;border-radius:14px;font-size:11px;font-weight:600;white-space:nowrap}
+.s0{--c:#29a46b;background:#e6f5ed;color:#15714a}.s1{--c:#e9a72b;background:#fff2d6;color:#835300}.s2{--c:#db5165;background:#fce9ee;color:#a43248}
+dialog{margin:auto;border:0;border-radius:16px;padding:25px;width:min(506px,94vw);color:var(--ink)}dialog::backdrop{background:#151c3080}
+dialog form{display:grid;gap:15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.end{display:flex;justify-content:flex-end;gap:10px}
+@media(max-width:800px){#app{grid-template-columns:1fr}aside{padding:16px}.bottom{margin-top:12px}main{padding:20px 14px}h1{font-size:30px}}
+</style></head><body>
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+<section id="login" hidden><form id="loginForm">
+<div class="brand"><i></i>NEXUS</div>
+<div><h2 data-t="welcome"></h2><p class="mut" data-t="signinSub"></p></div>
+<label><span data-t="email"></span><input type="email" required autocomplete="username"></label>
+<label><span data-t="password"></span><input type="password" required autocomplete="current-password"></label>
+<button class="primary" data-t="signin"></button>
+<p class="msg" role="alert" style="color:#a43248"></p>
+<div class="lang"><button type="button" data-lang="en">English</button><button type="button" data-lang="de">Deutsch</button></div>
+</form></section>
 
-  body {
-    font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    min-height: 100vh;
-  }
+<div id="app" hidden>
+<aside><div class="brand"><i></i>NEXUS</div><nav id="nav"></nav>
+<div class="bottom"><span class="mut" data-t="language"></span>
+<div class="lang"><button data-lang="en">English</button><button data-lang="de">Deutsch</button></div>
+<button class="nav" data-open="settings" data-t="settings"></button><button class="nav" data-open="out" data-t="signout"></button></div></aside>
+<main>
+<div class="row mut"><span id="crumb"></span></div>
+<div class="row head"><div><h1 data-t="title"></h1><p class="mut" data-t="sub"></p></div><button class="primary" data-open="new">＋ <span data-t="new"></span></button></div>
+<div class="hero" id="hero"></div>
+<div class="row" style="margin-top:22px"><h2 id="listTitle"></h2><div class="legend" id="legend"></div></div>
+<div class="table"><table><thead><tr><th data-t="product"></th><th data-t="remaining"></th><th data-t="progress"></th><th data-t="status"></th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="mut" data-t="note"></p><p class="msg" role="alert" style="color:#a43248"></p>
+</main></div>
 
-  [hidden] { display: none !important; }
-
-  /* ═══════════ LOGIN ═══════════ */
-  #login-view {
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    background: #fff;
-    padding: 24px;
-  }
-
-  .login-card {
-    width: 100%;
-    max-width: 420px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    box-shadow: 0 8px 28px rgba(9,30,66,.12);
-    padding: 40px 36px;
-  }
-
-  .field {
-    display: grid;
-    gap: 6px;
-    margin-bottom: 16px;
-  }
-
-  .field label {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--muted);
-  }
-
-  input, select, textarea {
-    font: inherit;
-    padding: 10px 12px;
-    border: 2px solid var(--border);
-    border-radius: var(--radius);
-    background: #fafbfc;
-    color: var(--ink);
-    transition: border-color .15s, background .15s;
-    width: 100%;
-  }
-
-  input:focus, select:focus {
-    outline: none;
-    border-color: var(--brand);
-    background: #fff;
-  }
-
-  .btn {
-    font: inherit;
-    font-weight: 600;
-    padding: 10px 16px;
-    border-radius: var(--radius);
-    border: none;
-    cursor: pointer;
-    transition: background .15s, box-shadow .15s;
-  }
-
-  .btn-primary {
-    background: var(--brand);
-    color: #fff;
-    width: 100%;
-    padding: 12px;
-  }
-
-  .btn-primary:hover { background: var(--brand-hover); }
-
-  .btn-ghost {
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid var(--border);
-  }
-
-  .btn-ghost:hover { background: #f4f5f7; }
-
-  .btn-sm {
-    padding: 6px 12px;
-    font-size: 0.82rem;
-  }
-
-  #msg {
-    color: var(--late);
-    font-size: 0.875rem;
-    min-height: 1.3em;
-    margin-bottom: 12px;
-  }
-
-  /* ═══════════ APP SHELL ═══════════ */
-  #app-view {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    min-height: 100vh;
-  }
-
-  .sidebar {
-    background: var(--sidebar);
-    color: var(--sidebar-text);
-    display: flex;
-    flex-direction: column;
-    padding: 18px 14px;
-  }
-
-  .sidebar .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 6px 10px 22px;
-    font-weight: 650;
-    font-size: 1.1rem;
-  }
-
-  .sidebar .brand .mark {
-    width: 32px;
-    height: 32px;
-    background: #fff;
-    color: var(--sidebar);
-    border-radius: 7px;
-    display: grid;
-    place-items: center;
-    font-weight: 700;
-    font-size: 15px;
-  }
-
-  .nav {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    flex: 1;
-  }
-
-  .nav-section {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    opacity: 0.7;
-    padding: 14px 12px 6px;
-  }
-
-  .nav a, .nav button.filter-btn {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 11px 14px;
-    border-radius: var(--radius);
-    color: var(--sidebar-text);
-    text-decoration: none;
-    background: transparent;
-    border: none;
-    font: inherit;
-    cursor: pointer;
-    text-align: left;
-    opacity: 0.92;
-    width: 100%;
-  }
-
-  .nav a:hover, .nav button.filter-btn:hover,
-  .nav a.active, .nav button.filter-btn.active {
-    background: rgba(255,255,255,.14);
-    opacity: 1;
-  }
-
-  .nav .badge {
-    margin-left: auto;
-    background: rgba(255,255,255,.18);
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 10px;
-  }
-
-  .sidebar-footer {
-    padding: 14px 8px 4px;
-    border-top: 1px solid rgba(255,255,255,.15);
-    margin-top: 14px;
-    display: grid;
-    gap: 10px;
-  }
-
-  .lang-switch {
-    display: flex;
-    gap: 6px;
-  }
-
-  .lang-switch button {
-    flex: 1;
-    padding: 7px;
-    border-radius: 5px;
-    border: 1px solid rgba(255,255,255,.25);
-    background: transparent;
-    color: #deebff;
-    font: inherit;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .lang-switch button.active {
-    background: rgba(255,255,255,.2);
-    border-color: transparent;
-  }
-
-  .main {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  .topbar {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 14px 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .topbar h2 {
-    font-size: 1.2rem;
-    font-weight: 650;
-  }
-
-  .topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .threshold-hint {
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-
-  .content {
-    flex: 1;
-    padding: 20px 28px 40px;
-    overflow: auto;
-  }
-
-  .list-view {
-    display: grid;
-    gap: 12px;
-    max-width: 1100px;
-  }
-
-  .list-view.empty-state {
-    color: var(--muted);
-    text-align: center;
-    padding: 48px 20px;
-    font-size: 0.95rem;
-  }
-
-  .card {
-    background: var(--surface);
-    border-radius: 8px;
-    box-shadow: var(--shadow);
-    padding: 16px 20px;
-    border-left: 5px solid var(--c, var(--border));
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 12px 24px;
-    align-items: center;
-    transition: box-shadow .15s;
-  }
-
-  .card:hover {
-    box-shadow: 0 4px 12px -2px rgba(9,30,66,.14), 0 0 1px rgba(9,30,66,.2);
-  }
-
-  .card-main {
-    min-width: 0;
-  }
-
-  .card-title {
-    font-weight: 650;
-    font-size: 1rem;
-    margin-bottom: 4px;
-    word-break: break-word;
-  }
-
-  .card-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 12px;
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-
-  .card-right {
-    text-align: right;
-    min-width: 140px;
-  }
-
-  .card-time {
-    font-variant-numeric: tabular-nums;
-    font-weight: 650;
-    font-size: 0.95rem;
-    color: var(--c);
-    margin-bottom: 6px;
-  }
-
-  .progress {
-    height: 5px;
-    background: #dfe1e6;
-    border-radius: 3px;
-    overflow: hidden;
-    margin: 8px 0 0;
-    max-width: 280px;
-  }
-
-  .progress > div {
-    height: 100%;
-    background: var(--c);
-    border-radius: 3px;
-    transition: width .4s ease;
-  }
-
-  .card-actions {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-    margin-top: 8px;
-  }
-
-  .card-actions button {
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 5px 12px;
-    font-size: 0.78rem;
-    color: var(--muted);
-    cursor: pointer;
-  }
-
-  .card-actions button:hover {
-    background: #f4f5f7;
-    color: var(--ink);
-  }
-
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(9,30,66,.4);
-    display: grid;
-    place-items: center;
-    z-index: 100;
-    padding: 20px;
-  }
-
-  .modal {
-    background: var(--surface);
-    border-radius: 10px;
-    width: 100%;
-    max-width: 480px;
-    box-shadow: 0 8px 32px rgba(9,30,66,.25);
-    padding: 28px;
-  }
-
-  .modal h3 {
-    font-size: 1.15rem;
-    margin-bottom: 18px;
-  }
-
-  .modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 22px;
-  }
-
-  @media (max-width: 800px) {
-    #app-view { grid-template-columns: 1fr; }
-    .sidebar { display: none; }
-    .card { grid-template-columns: 1fr; }
-    .card-right { text-align: left; }
-  }
-</style>
-</head>
-<body>
-
-<!-- ═══════════ LOGIN ═══════════ -->
-<div id="login-view">
-  <div class="login-card">
-    <h1 data-i18n="appName" style="margin-bottom:24px;font-size:1.3rem;font-weight:650;letter-spacing:-0.02em">Collection Timer</h1>
-    <p id="msg" role="alert"></p>
-    <form id="login">
-      <div class="field">
-        <label for="email" data-i18n="email">Email</label>
-        <input id="email" type="email" required autocomplete="username" placeholder="you@company.com">
-      </div>
-      <div class="field">
-        <label for="password" data-i18n="password">Password</label>
-        <input id="password" type="password" required autocomplete="current-password">
-      </div>
-      <button type="submit" class="btn btn-primary" data-i18n="signIn">Sign in</button>
-    </form>
-  </div>
-</div>
-
-<!-- ═══════════ APP ═══════════ -->
-<div id="app-view" hidden>
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="mark">C</div>
-      <span data-i18n="appNameShort">Collection</span>
-    </div>
-
-    <nav class="nav">
-      <div class="nav-section" data-i18n="filters">Filters</div>
-      <button type="button" class="filter-btn active" data-filter="all">
-        <span data-i18n="all">All items</span>
-        <span class="badge" id="count-all">0</span>
-      </button>
-      <button type="button" class="filter-btn" data-filter="active">
-        <span data-i18n="active">Active</span>
-        <span class="badge" id="count-active">0</span>
-      </button>
-      <button type="button" class="filter-btn" data-filter="soon">
-        <span data-i18n="endingSoon">Ending soon</span>
-        <span class="badge" id="count-soon">0</span>
-      </button>
-      <button type="button" class="filter-btn" data-filter="expired">
-        <span data-i18n="expired">Expired</span>
-        <span class="badge" id="count-expired">0</span>
-      </button>
-
-      <div class="nav-section" data-i18n="actions">Actions</div>
-      <button type="button" id="open-create">
-        <span data-i18n="createItem">＋ Create item</span>
-      </button>
-    </nav>
-
-    <div class="sidebar-footer">
-      <div class="lang-switch">
-        <button type="button" data-lang="en" class="active">EN</button>
-        <button type="button" data-lang="de">DE</button>
-      </div>
-      <button type="button" id="logout" class="btn btn-ghost" style="width:100%;color:#deebff;border-color:rgba(255,255,255,.25)" data-i18n="signOut">
-        Sign out
-      </button>
-    </div>
-  </aside>
-
-  <div class="main">
-    <header class="topbar">
-      <div>
-        <h2 id="view-title" data-i18n="allItems">All items</h2>
-        <p class="threshold-hint" id="threshold-hint"></p>
-      </div>
-      <div class="topbar-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="open-create-top" data-i18n="create">＋ Create</button>
-      </div>
-    </header>
-
-    <div class="content">
-      <div id="list" class="list-view"></div>
-    </div>
-  </div>
-</div>
-
-<!-- Create / Edit modal -->
-<div id="modal" class="modal-backdrop" hidden>
-  <div class="modal">
-    <h3 id="modal-title" data-i18n="createItem">Create item</h3>
-    <form id="item-form">
-      <div class="field">
-        <label for="product" data-i18n="product">Product</label>
-        <input id="product" required maxlength="120" placeholder="e.g. Vintage camera">
-      </div>
-      <div class="field">
-        <label for="collected" data-i18n="collectedOn">Collected on</label>
-        <input id="collected" type="datetime-local" required>
-      </div>
-      <div class="field">
-        <label for="hours" data-i18n="timerHours">Timer (hours)</label>
-        <input id="hours" type="number" min="1" step="any" value="48" required>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-ghost" id="modal-cancel" data-i18n="cancel">Cancel</button>
-        <button type="submit" class="btn btn-primary" data-i18n="save">Save</button>
-      </div>
-    </form>
-  </div>
-</div>
+<dialog id="new"><form id="timerForm">
+<h2 data-t="new"></h2><p class="mut" data-t="newSub"></p>
+<label><span data-t="name"></span><input id="name" required maxlength="60" pattern=".*\S.*"></label>
+<div class="two"><label><span class="cd"></span><input id="date" type="date" required></label><label><span data-t="time"></span><input id="ctime" required inputmode="numeric" maxlength="5" placeholder="14:30" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="HH:MM (00:00-23:59)"></label></div>
+<b class="dur"></b><label><span class="dh"></span><input class="len" type="number" min="1" step="1" required placeholder="48"></label>
+<div class="plain"><b data-t="preview"></b><p class="mut" id="preview"></p></div>
+<p class="msg" role="alert" style="color:#a43248"></p>
+<div class="end"><span class="end"><button type="button" class="plain" data-close data-t="cancel"></button><button class="primary" data-t="create"></button></span></div>
+</form></dialog>
+<dialog id="settings"><form method="dialog"><h2 data-t="settings"></h2><p class="mut" data-t="prefs"></p>
+<b data-t="display"></b><div class="lang"><button type="button" data-lang="en">English</button><button type="button" data-lang="de">Deutsch</button></div>
+<div class="end"><button class="primary" data-t="done"></button></div></form></dialog>
+<dialog id="out"><form method="dialog"><h2 data-t="outQ"></h2><p class="mut" data-t="outSub"></p>
+<div class="end"><button class="plain" data-t="cancel"></button><button class="danger" id="logout" data-t="signout"></button></div></form></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const SUPABASE_URL = "https://fvvtoestgfciadruoelg.supabase.co";
-const SUPABASE_KEY = "sb_publishable_rs_GsWSKjEUAEMnuXcqEvw_cgYUGtBs";
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const L={},keys='welcome signinSub email password signin demo language settings signout title sub new product remaining progress status note newSub name date time preview sample cancel create prefs display zone local done outQ outSub overview current soon expired all matching next left empty past hint'.split(' ');
+[['en','Welcome back|Sign in to your timer workspace.|Email|Password|Sign in|Demo login: any email and a password of 6+ characters.|Language|Settings|Sign out|Product countdowns|Track product deadlines and see what needs your attention next.|New timer|Product|Time remaining|Progress|Status|Progress shows the share of time elapsed since each timer started.|Record when you collected it and set its countdown.|Product name|Date|Time|Countdown ends|Use sample details|Cancel|Create timer|Manage your workspace preferences.|Display language|Time zone|Dates and times use your local time zone.|Done|Sign out?|You’ll leave the workspace. Your timers will be here when you return.|Overview|Current|Expiring soon|Expired|All timers|Matching timers|Next to expire|Time remaining|No timers here yet.|Enter a countdown longer than zero.|The countdown starts when you save the timer.'],
+['de','Willkommen zurück|Melde dich in deinem Timer-Arbeitsplatz an.|E-Mail|Passwort|Anmelden|Demo-Login: beliebige E-Mail und ein Passwort ab 6 Zeichen.|Sprache|Einstellungen|Abmelden|Produkt-Countdowns|Behalte Produktfristen im Blick und sieh, was als Nächstes ansteht.|Neuer Timer|Produkt|Verbleibende Zeit|Fortschritt|Status|Der Fortschritt zeigt den Anteil der seit dem Start verstrichenen Zeit.|Notiere das Abholdatum und stelle den Countdown ein.|Produktname|Datum|Uhrzeit|Countdown endet|Beispieldaten verwenden|Abbrechen|Timer erstellen|Verwalte deine Einstellungen.|Anzeigesprache|Zeitzone|Datum und Uhrzeit nutzen deine lokale Zeitzone.|Fertig|Abmelden?|Du verlässt den Arbeitsplatz. Deine Timer sind bei deiner Rückkehr noch da.|Übersicht|Aktiv|Läuft bald ab|Abgelaufen|Alle Timer|Passende Timer|Läuft als Nächstes ab|Verbleibende Zeit|Noch keine Timer.|Gib einen Countdown größer als null ein.|Der Countdown startet beim Speichern.']]
+.forEach(([l,s])=>L[l]=Object.fromEntries(s.split('|').map((v,i)=>[keys[i],v])));
 
-// Ending soon = when this many hours (or less) remain
-const ENDING_SOON_HOURS = 12;
+const SUPABASE_URL='https://fvvtoestgfciadruoelg.supabase.co';
+const SUPABASE_KEY='sb_publishable_rs_GsWSKjEUAEMnuXcqEvw_cgYUGtBs';
+const ENDING_SOON_HOURS=12;
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+Object.assign(L.en,{edit:'Edit hours',del:'Delete',save:'Save',confirm:'Delete'});
+Object.assign(L.de,{edit:'Stunden ändern',del:'Löschen',save:'Speichern',confirm:'Löschen:'});
 
-const $ = id => document.getElementById(id);
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let items = [];
-let editingId = null;
-let currentFilter = "all";
-let lang = localStorage.getItem("ct-lang") || "en";
+const H=36e5,pad=n=>String(n).padStart(2,'0');
+let timers=[],pick=null,editing=null,user=null,view='overview',lang='en';
+try{lang=localStorage.getItem('ct-lang')==='de'?'de':'en'}catch{}
+const t=k=>L[lang][k],state=x=>x.end<=Date.now()?2:x.end-Date.now()<=ENDING_SOON_HOURS*H?1:0;
+const parts=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return[s/3600|0,s/60%60|0,s%60]};
+const left=x=>{const[h,m,s]=parts(x.end-Date.now());return`${pad(h)}h ${pad(m)}m ${pad(s)}s`};
+const fmt=ms=>new Date(ms).toLocaleString(lang,{dateStyle:'medium',timeStyle:'short',hourCycle:'h23'});
+const got=x=>`${lang==='de'?'Abgeholt':'Collected'}: ${fmt(x.start)}`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
+const say=e=>$$('.msg').forEach(m=>m.textContent=e?e.message:'');
+const icon=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`,clock='M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2';
+const views=[['overview','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],['current',clock],['soon','M12 3l10 18H2zM12 10v4M12 18v0'],['expired','M5 5l14 14M19 5L5 19']];
+const of=v=>timers.filter(x=>v==='overview'||state(x)===['current','soon','expired'].indexOf(v));
 
-// ── i18n ──────────────────────────────────────────────
-const i18n = {
-  en: {
-    appName: "Collection Timer",
-    appNameShort: "Collection",
-    email: "Email",
-    password: "Password",
-    signIn: "Sign in",
-    signOut: "Sign out",
-    filters: "Filters",
-    actions: "Actions",
-    all: "All items",
-    allItems: "All items",
-    active: "Active",
-    endingSoon: "Ending soon",
-    expired: "Expired",
-    createItem: "＋ Create item",
-    create: "＋ Create",
-    product: "Product",
-    collectedOn: "Collected on",
-    timerHours: "Timer (hours)",
-    cancel: "Cancel",
-    save: "Save",
-    editHours: "Edit hours",
-    delete: "Delete",
-    noItems: "No items in this view",
-    overBy: "Over by",
-    left: "left",
-    hoursTimer: "h timer",
-    thresholdHint: `Ending soon = ${ENDING_SOON_HOURS} hours or less remaining`,
-    confirmDelete: "Delete",
-  },
-  de: {
-    appName: "Collection Timer",
-    appNameShort: "Collection",
-    email: "E-Mail",
-    password: "Passwort",
-    signIn: "Anmelden",
-    signOut: "Abmelden",
-    filters: "Filter",
-    actions: "Aktionen",
-    all: "Alle Einträge",
-    allItems: "Alle Einträge",
-    active: "Aktiv",
-    endingSoon: "Läuft bald ab",
-    expired: "Abgelaufen",
-    createItem: "＋ Eintrag erstellen",
-    create: "＋ Erstellen",
-    product: "Produkt",
-    collectedOn: "Gesammelt am",
-    timerHours: "Timer (Stunden)",
-    cancel: "Abbrechen",
-    save: "Speichern",
-    editHours: "Stunden ändern",
-    delete: "Löschen",
-    noItems: "Keine Einträge in dieser Ansicht",
-    overBy: "Überfällig seit",
-    left: "übrig",
-    hoursTimer: "Std. Timer",
-    thresholdHint: `Läuft bald ab = ${ENDING_SOON_HOURS} Stunden oder weniger verbleibend`,
-    confirmDelete: "Löschen",
-  }
-};
-
-function t(key) {
-  return (i18n[lang] && i18n[lang][key]) || i18n.en[key] || key;
+async function load(){
+ const{data,error}=await db.from('items').select('*');
+ say(error);if(error||!user)return;
+ timers=data.map(i=>{const start=Date.parse(i.collected_at);return{id:String(i.id),n:i.product,hours:i.hours,start,end:start+i.hours*H}}).sort((a,b)=>a.end-b.end);
+ render();
 }
-
-function applyI18n() {
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
-    if (i18n[lang][key] != null) el.textContent = i18n[lang][key];
-  });
-  document.documentElement.lang = lang;
-  $("threshold-hint").textContent = t("thresholdHint");
-  updateViewTitle();
-  document.querySelectorAll(".lang-switch button").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.lang === lang);
-  });
-  render();
+function render(){
+ $('#login').hidden=!!user;$('#app').hidden=!user;document.documentElement.lang=lang;
+ $$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ $$('[data-lang]').forEach(e=>e.classList.toggle('on',e.dataset.lang===lang));
+ ['Countdown|Hours|Date collected','Countdown|Stunden|Abholdatum'][lang==='de'?1:0].split('|').forEach((v,i)=>$(['.dur','.dh','.cd'][i]).textContent=v);
+ $('#nav').innerHTML=views.map(([v,d])=>`<button class="nav ${v===view?'on':''}" data-view="${v}" data-k="${v}">${icon(d)}${t(v)}<b>${pad(of(v).length)}</b></button>`).join('');
+ const list=of(view);
+ $('#crumb').textContent='Duepoint / '+t(view);
+ $('#listTitle').textContent=`${t(view==='overview'?'all':'matching')} (${list.length})`;
+ $('#legend').innerHTML=['current','soon','expired'].map((k,i)=>`<span class="dot" style="--c:${['#29a46b','#e9a72b','#db5165'][i]}">${t(k)}</span>`).join('');
+ const chosen=timers.find(x=>x.id===pick),n=chosen||timers.find(x=>state(x)<2);
+ $('#hero').hidden=!n;
+ if(n){const u=parts(n.end-Date.now()),p=(Date.now()-n.start)/(n.end-n.start)*100;
+  $('#hero').innerHTML=`<div><small>${chosen?(lang==='de'?'Ausgewählter Timer':'Selected timer'):t('next')}</small><h3>${esc(n.n)}</h3><p>${got(n)}</p></div><div class="count"><div><p>${t('left')}</p><div class="units">${u.map((v,i)=>`<div>${pad(v)}<span>${['h','min','s'][i]}</span></div>`).join('')}</div></div><div class="dial" style="background:conic-gradient(#c7f782 ${p}%,#3a4a7d 0)"></div></div>`}
+ const f=document.activeElement?.dataset.k;
+ $('#rows').innerHTML=list.map(x=>{const s=state(x),p=Math.floor(Math.min(100,Math.max(0,(Date.now()-x.start)/(x.end-x.start)*100))),id=esc(x.id);return`<tr><td><button data-pick="${id}" data-k="p${id}"><b>${esc(x.n)}</b></button><small>${got(x)}</small></td><td class="mono">${left(x)}</td><td><progress max="100" value="${p}"></progress>${p}%</td><td><span class="badge dot s${s}">${t(['current','soon','expired'][s])}</span></td><td style="white-space:nowrap"><button class="plain" data-edit="${id}" data-k="e${id}">${t('edit')}</button> <button class="plain" data-del="${id}" data-k="d${id}">${t('del')}</button></td></tr>`}).join('')||`<tr><td colspan="5">${t('empty')}</td></tr>`;
+ if(f)$(`[data-k="${f}"]`)?.focus({preventScroll:true});
 }
-
-function updateViewTitle() {
-  const titles = {
-    all: "allItems",
-    active: "active",
-    soon: "endingSoon",
-    expired: "expired"
-  };
-  $("view-title").textContent = t(titles[currentFilter] || "allItems");
+const collected=()=>Date.parse($('#date').value+'T'+$('#ctime').value);
+function preview(){
+ const end=collected()+$('.len').value*H;
+ $('#preview').textContent=$('.len').value>0&&end?fmt(end):t('hint');
 }
-
-// ── Helpers ───────────────────────────────────────────
-const show = error => {
-  const el = $("msg");
-  if (el) el.textContent = error ? error.message : "";
-};
-
-const nowLocal = () =>
-  new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-
-// 24-hour format, no AM/PM
-function formatDateTime(iso) {
-  const d = new Date(iso);
-  const pad = n => String(n).padStart(2, "0");
-  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+function openForm(x){
+ editing=x?.id??null;$('#timerForm').reset();say();
+ $('#new h2').dataset.t=x?'edit':'new';$('#timerForm .primary').dataset.t=x?'save':'create';
+ const d=new Date(x?x.start:Date.now());
+ $('#date').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+ $('#ctime').value=`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+ $('#name').value=x?x.n:'';$('.len').value=x?x.hours:48;
+ ['#name','#date','#ctime'].forEach(s=>$(s).disabled=!!x);
+ render();preview();$('#new').showModal();
 }
-
-function formatTime(ms) {
-  const s = Math.floor(Math.abs(ms) / 1000);
-  return `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m ${s % 60}s`;
-}
-
-function statusOf(item) {
-  const total = item.hours * 36e5;
-  const left = Date.parse(item.collected_at) + total - Date.now();
-  if (left <= 0) return "expired";
-  if (left <= ENDING_SOON_HOURS * 36e5) return "soon";
-  return "active";
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-// ── Data ──────────────────────────────────────────────
-async function load() {
-  const { data, error } = await db.from("items").select("*");
-  show(error);
-  if (error) return;
-  const end = i => Date.parse(i.collected_at) + i.hours * 36e5;
-  items = (data || []).sort((a, b) => end(a) - end(b));
-  render();
-}
-
-function makeCard(item) {
-  const total = item.hours * 36e5;
-  const left = Date.parse(item.collected_at) + total - Date.now();
-  const st = statusOf(item);
-  const color = st === "expired" ? "var(--late)" : st === "soon" ? "var(--soon)" : "var(--ok)";
-  const timeLabel = left <= 0
-    ? `${t("overBy")} ${formatTime(left)}`
-    : `${formatTime(left)} ${t("left")}`;
-  const pct = left <= 0 ? 100 : Math.min(100, (left / total) * 100);
-
-  const card = document.createElement("div");
-  card.className = "card";
-  card.style.setProperty("--c", color);
-
-  card.innerHTML = `
-    <div class="card-main">
-      <div class="card-title">${escapeHtml(item.product)}</div>
-      <div class="card-meta">
-        <span>${item.hours}${t("hoursTimer")}</span>
-        <span>·</span>
-        <span>${formatDateTime(item.collected_at)}</span>
-      </div>
-      <div class="progress"><div style="width:${pct}%"></div></div>
-    </div>
-    <div class="card-right">
-      <div class="card-time">${timeLabel}</div>
-      <div class="card-actions">
-        <button type="button" data-action="edit">${t("editHours")}</button>
-        <button type="button" data-action="delete">${t("delete")}</button>
-      </div>
-    </div>
-  `;
-
-  card.querySelector('[data-action="edit"]').onclick = () => openEdit(item);
-  card.querySelector('[data-action="delete"]').onclick = async () => {
-    if (!confirm(`${t("confirmDelete")} "${item.product}"?`)) return;
-    const { error } = await db.from("items").delete().eq("id", item.id);
-    show(error);
-    load();
-  };
-
-  return card;
-}
-
-function render() {
-  const counts = { all: 0, active: 0, soon: 0, expired: 0 };
-  const filtered = [];
-
-  items.forEach(i => {
-    const st = statusOf(i);
-    counts.all++;
-    counts[st]++;
-    if (currentFilter === "all" || currentFilter === st) filtered.push(i);
-  });
-
-  $("count-all").textContent = counts.all;
-  $("count-active").textContent = counts.active;
-  $("count-soon").textContent = counts.soon;
-  $("count-expired").textContent = counts.expired;
-
-  const list = $("list");
-  list.replaceChildren();
-
-  if (filtered.length === 0) {
-    list.classList.add("empty-state");
-    list.textContent = t("noItems");
-    return;
-  }
-
-  list.classList.remove("empty-state");
-  filtered.forEach(i => list.append(makeCard(i)));
-}
-
-// ── Modal ─────────────────────────────────────────────
-function openCreate() {
-  editingId = null;
-  $("modal-title").textContent = t("createItem");
-  $("item-form").reset();
-  $("hours").value = 48;
-  $("collected").value = nowLocal();
-  $("product").disabled = false;
-  $("collected").disabled = false;
-  $("modal").hidden = false;
-  $("product").focus();
-}
-
-function openEdit(item) {
-  editingId = item.id;
-  $("modal-title").textContent = t("editHours");
-  $("product").value = item.product;
-  $("product").disabled = true;
-  $("collected").value = new Date(item.collected_at - new Date().getTimezoneOffset() * 60000)
-    .toISOString().slice(0, 16);
-  $("collected").disabled = true;
-  $("hours").value = item.hours;
-  $("modal").hidden = false;
-  $("hours").focus();
-}
-
-function closeModal() {
-  $("modal").hidden = true;
-  $("product").disabled = false;
-  $("collected").disabled = false;
-  editingId = null;
-}
-
-// ── Events ────────────────────────────────────────────
-$("login").onsubmit = async e => {
-  e.preventDefault();
-  const { error } = await db.auth.signInWithPassword({
-    email: $("email").value,
-    password: $("password").value
-  });
-  show(error);
-};
-
-$("logout").onclick = () => db.auth.signOut();
-
-$("open-create").onclick = openCreate;
-$("open-create-top").onclick = openCreate;
-$("modal-cancel").onclick = closeModal;
-
-$("item-form").onsubmit = async e => {
-  e.preventDefault();
-  const hours = Number($("hours").value);
-  if (!(hours > 0)) return;
-
-  if (editingId) {
-    const { error } = await db.from("items").update({ hours }).eq("id", editingId);
-    show(error);
-  } else {
-    const { error } = await db.from("items").insert({
-      product: $("product").value.trim(),
-      collected_at: new Date($("collected").value).toISOString(),
-      hours
-    });
-    show(error);
-  }
-  closeModal();
-  load();
-};
-
-$("modal").onclick = e => {
-  if (e.target === $("modal")) closeModal();
-};
-
-// Sidebar filters
-document.querySelectorAll(".filter-btn").forEach(btn => {
-  btn.onclick = () => {
-    currentFilter = btn.dataset.filter;
-    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    updateViewTitle();
-    render();
-  };
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.view){view=d.view;render()}
+ if(d.lang){lang=d.lang;try{localStorage.setItem('ct-lang',lang)}catch{}render();preview()}
+ if(d.pick){pick=d.pick;render();scrollTo(0,0)}
+ if(d.open)d.open==='new'?openForm():$('#'+d.open).showModal();
+ if(d.edit)openForm(timers.find(x=>x.id===d.edit));
+ if(d.del){const x=timers.find(x=>x.id===d.del);if(x&&confirm(`${t('confirm')} "${x.n}"?`)){const{error}=await db.from('items').delete().eq('id',x.id);if(!error)await load();say(error)}}
+ if('close'in d)b.closest('dialog').close();
+ if(b.id==='logout'){const{error}=await db.auth.signOut();say(error)}
 });
-
-// Language switch
-document.querySelectorAll(".lang-switch button").forEach(btn => {
-  btn.onclick = () => {
-    lang = btn.dataset.lang;
-    localStorage.setItem("ct-lang", lang);
-    applyI18n();
-  };
+$('#timerForm').oninput=preview;
+$('#timerForm').onsubmit=async e=>{e.preventDefault();
+ const hours=Number($('.len').value);if(!(hours>0))return;
+ const{error}=editing?await db.from('items').update({hours}).eq('id',editing)
+  :await db.from('items').insert({product:$('#name').value.trim(),collected_at:new Date(collected()).toISOString(),hours});
+ if(error)return say(error);
+ view='overview';$('#new').close();load()};
+$('#loginForm').onsubmit=async e=>{e.preventDefault();say();
+ const[email,password]=[...$$('#loginForm input')].map(i=>i.value);
+ const{error}=await db.auth.signInWithPassword({email,password});say(error)};
+db.auth.onAuthStateChange((_,session)=>{
+ user=session?.user??null;
+ if(!user){timers=[];pick=null;$$('dialog').forEach(x=>x.close());$('#loginForm').reset()}
+ render();if(user)setTimeout(load,0);
 });
-
-db.auth.onAuthStateChange((_, session) => {
-  $("login-view").hidden = !!session;
-  $("app-view").hidden = !session;
-  if (session) {
-    setTimeout(load, 0);
-  } else {
-    items = [];
-    render();
-    $("password").value = "";
-  }
-});
-
-// Init language
-applyI18n();
-
-setInterval(render, 1000);
-setInterval(() => {
-  if (!$("app-view").hidden) load();
-}, 60000);
-</script>
-</body>
-</html>
+$$('.brand i').forEach(e=>e.innerHTML=icon(clock));
+setInterval(()=>user&&render(),1000);
+setInterval(()=>user&&load(),60000);
+</script></body></html>
